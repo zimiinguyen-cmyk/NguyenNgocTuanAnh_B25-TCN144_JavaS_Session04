@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <title>HỆ THỐNG QUẢN TRỊ THƯ VIỆN THÔNG MINH</title>
+    </head>
+    <body>
+        <script>
+        const useName = "admin";
+        const passWord = "12345";
+        let loginSuccess = false;
+        
+        for (let i = 1; i <= 3; i++) {
+            let user = prompt("Nhập tài khoản:");
+            let pass = prompt("Nhập mật khẩu:");
+            
+            if (user !== useName) {
+                console.log("Sai tài khoản");
+            } else if (pass !== passWord) {
+                console.log("Sai mật khẩu");
+            } else {
+                console.log("Đăng nhập thành công");
+                loginSuccess = true;
+                break;
+            }
+        }
+
+        if (!loginSuccess) {
+            console.log("Tài khoản đã bị khóa");
+        } else {
+            let running = true;
+            
+            while (running) {
+                let choice = prompt(
+                    "===== MENU =====\n" +
+                    "1. Phân loại mã số sách\n" +
+                    "2. Thiết kế sơ đồ kho sách\n" +
+                    "3. Dự toán phí bảo trì\n" +
+                    "4. Tìm mã số sách may mắn\n" +
+                    "5. Thoát\n" +
+                    "Chọn (1-5):"
+                );
+                switch (choice) {
+                    case "1": {
+                        let total = 0;
+                        let evenCount = 0;
+                        let oddCount = 0;
+
+                        while (true) {
+                            let input = prompt("Nhập mã sách (0 để kết thúc):");
+                            let code = Number(input);
+                            
+                            if (input === "" || input === null) {
+                                console.log("Không được để trống");
+                                continue;
+                            }
+                            if (code === 0) break;
+                            if (code % 1 !== 0) {
+                                console.log("Mã sách phải là số nguyên");
+                                continue;
+                            }
+                            total++;
+                            if (code % 2 === 0) {
+                                evenCount++;
+                            } else {
+                                oddCount++;
+                            }
+                        }
+                        console.log("=== KẾT QUẢ PHÂN LOẠI ===");
+                        console.log("Tổng số mã sách:", total);
+                        console.log("Sách khoa học (chẵn):", evenCount);
+                        console.log("Sách nghệ thuật (lẻ):", oddCount);
+                        break;
+                    }
+                    case "2": {
+                        let r = Number(prompt("Nhập số HÀNG:"));
+                        let c = Number(prompt("Nhập số CỘT:"));
+                        if (r <= 0 || c <= 0 || r % 1 !== 0 || c % 1 !== 0) {
+                            console.log("Hàng và cột phải là số nguyên dương");
+                            break;
+                        }
+                        console.log("=== SƠ ĐỒ KHO SÁCH ===");
+                        for (let i = 1; i <= r; i++) {
+                            let line = "";
+                            for (let j = 1; j <= c; j++) {
+                                if (i === j) {
+                                    line += `[${i}-${j}](Kệ ưu tiên) `;
+                                } else {
+                                    line += `[${i}-${j}] `;
+                                }
+                            }
+                            console.log(line);
+                        }
+                        break;
+                    }
+                    case "3": {
+                        let quantity = Number(prompt("Nhập số lượng sách:"));
+                        let baseCost = Number(prompt("Nhập phí bảo trì 1 cuốn:"));
+                        let years = Number(prompt("Nhập số năm dự toán:"));
+                        
+                        if (quantity <= 0 || baseCost <= 0 || years <= 0 || quantity % 1 !== 0 || years % 1 !== 0) {
+                            console.log("Dữ liệu nhập không hợp lệ");
+                            break;
+                        }
+                        let currentCost = baseCost;
+                        console.log("=== DỰ TOÁN PHÍ BẢO TRÌ ===");
+                        for (let year = 1; year <= years; year++) {
+                            let totalCost = quantity * currentCost;
+                            console.log(
+                                `Năm ${year}: Đơn giá = ${currentCost.toFixed(2)} | Tổng = ${totalCost.toFixed(2)}`
+                            );
+                            currentCost *= 1.1;
+                        }
+                        break;
+                    }
+                    case "4": {
+                        let N = Number(prompt("Nhập số giới hạn N:"));
+                        
+                        if (N <= 0 || N % 1 !== 0) {
+                            console.log("N phải là số nguyên dương");
+                            break;
+                        }
+                        let count = 0;
+                        let result = [];
+                        
+                        for (let i = 1; i <= N; i++) {
+                            if (i % 3 === 0 && i % 5 !== 0) {
+                                result.push(i);
+                                count++;
+                            }
+                        }
+                        console.log("=== MÃ SÁCH MAY MẮN ===");
+                        console.log("Danh sách:", result.join(", "));
+                        console.log("Tổng số mã may mắn:", count);
+                break;
+            }
+            case "5":
+                console.log("Hệ thống đang đăng xuất...");
+                running = false;
+                break;
+                default:
+                console.log("Lựa chọn không hợp lệ");
+            }
+        }
+    }
+        </script>
+    </body>
+</html>
